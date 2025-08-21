@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desenho Universal para Aprendizagem Educomunicativa (DUAeducom)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.7) 100%);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 36px rgba(31, 38, 135, 0.25);
+        }
+        
+        .category-header {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0.5rem 0.5rem 0 0;
+            cursor: pointer;
+        }
+        
+        .category-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
+            z-index: 1;
+        }
+        
+        .category-1 .category-header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .category-2 .category-header { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .category-3 .category-header { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        .category-4 .category-header { background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); }
+        .category-5 .category-header { background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); }
+        
+        /* Improved contrast for light backgrounds */
+        .category-3 .category-header, .category-5 .category-header { color: #374151; /* gray-700 */ }
+        .category-3 .accordion-icon, .category-5 .accordion-icon { stroke: #374151; }
+
+
+        .guideline {
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .guideline:hover { transform: translateX(5px); }
+        .category-1 .guideline:hover { border-left-color: #4facfe; }
+        .category-2 .guideline:hover { border-left-color: #43e97b; }
+        .category-3 .guideline:hover { border-left-color: #fa709a; }
+        .category-4 .guideline:hover { border-left-color: #6a11cb; }
+        .category-5 .guideline:hover { border-left-color: #ff9a9e; }
+        
+        .level {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.25rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .level-roles { background-color: #e3f2fd; color: #1565c0; }
+        .level-resources { background-color: #e8f5e9; color: #2e7d32; }
+        .level-autonomy { background-color: #fff3e0; color: #e65100; }
+        
+        .modal { transition: opacity 0.3s ease; }
+        .accordion-icon { transition: transform 0.3s ease; }
+        .accordion-icon.expanded { transform: rotate(180deg); }
+
+        /* Accessibility: Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #6a11cb;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            transition: top 0.3s;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Accessibility: Visible Focus */
+        :focus-visible {
+            outline: 3px solid #6a11cb;
+            outline-offset: 2px;
+            border-radius: 0.25rem;
+        }
+
+        @media (max-width: 768px) {
+            .categories-container { grid-template-columns: 1fr; }
+            .guidelines-content {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.5s ease-out;
+                padding-top: 0;
+                padding-bottom: 0;
+            }
+            .guidelines-content.expanded {
+                max-height: 1000px;
+                transition: max-height 0.5s ease-in;
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            .accordion-icon { display: none; }
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+    <header class="max-w-7xl mx-auto mb-8 text-center">
+        <h1 class="text-3xl md:text-4xl font-bold mb-2 text-gray-800">Desenho Universal para Aprendizagem Educomunicativa (DUAeducom)</h1>
+        <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+            Diretrizes para inclusão escolar em projetos de Educomunicação da Secretaria Municipal de Educação da cidade de São Paulo
+        </p>
+    </header>
+    
+    <main id="main-content" class="max-w-7xl mx-auto">
+        <div class="categories-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+            <!-- Categoria 1: EDUCOMUNICAÇÃO AUDIOVISUAL E SONORA -->
+            <div class="category-card category-1 rounded-lg">
+                <button class="category-header p-4 text-white w-full flex justify-between items-center" data-target="#content-1" aria-expanded="false" aria-controls="content-1">
+                    <div>
+                        <h2 class="text-lg font-bold">Educomunicação</h2>
+                        <h3 class="text-xl font-bold">1. AUDIOVISUAL E SONORA</h3>
+                        <p class="mt-2 opacity-90 text-sm text-left">
+                            Rádio escola, Produção Audiovisual, Cinema e cineclube, Arte e videoperformance
+                        </p>
+                    </div>
+                    <svg class="accordion-icon h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div id="content-1" class="guidelines-content p-4 md:p-4">
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="1">
+                        <span class="level level-roles">PAPÉIS</span>
+                        <h4 class="text-md font-semibold mb-1">1.1 Opções de atuação</h4>
+                        <p class="text-gray-700 text-sm">Disponibilizar conteúdo em múltiplos formatos: áudio, vídeo com legendas e Libras.</p>
+                    </button>
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="2">
+                        <span class="level level-resources">RECURSOS</span>
+                        <h4 class="text-md font-semibold mb-1">1.2 Suporte para criação</h4>
+                        <p class="text-gray-700 text-sm">Fornecer tutoriais visuais e roteiros estruturados para produção audiovisual.</p>
+                    </button>
+                    <button class="guideline p-3 bg-white rounded-lg shadow-sm" data-guideline="3">
+                        <span class="level level-autonomy">AUTONOMIA</span>
+                        <h4 class="text-md font-semibold mb-1">1.3 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Desenvolver análise crítica de produções audiovisuais e sonoras.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categoria 2: EDUCOMUNICAÇÃO VISUAL E GRÁFICA -->
+            <div class="category-card category-2 rounded-lg">
+                 <button class="category-header p-4 text-white w-full flex justify-between items-center" data-target="#content-2" aria-expanded="false" aria-controls="content-2">
+                    <div>
+                        <h2 class="text-lg font-bold">Educomunicação</h2>
+                        <h3 class="text-xl font-bold">2. VISUAL E GRÁFICA</h3>
+                        <p class="mt-2 opacity-90 text-sm text-left">
+                            Fotografia, História em Quadrinhos, Jornal Mural, Fanzine
+                        </p>
+                    </div>
+                    <svg class="accordion-icon h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div id="content-2" class="guidelines-content p-4 md:p-4">
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="4">
+                        <span class="level level-roles">PAPÉIS</span>
+                        <h4 class="text-md font-semibold mb-1">2.1 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Permitir expressão através de imagens, ilustrações e design gráfico.</p>
+                    </button>
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="5">
+                        <span class="level level-resources">RECURSOS</span>
+                        <h4 class="text-md font-semibold mb-1">2.2 Ferramentas de criação</h4>
+                        <p class="text-gray-700 text-sm">Disponibilizar templates, guias visuais e recursos adaptados.</p>
+                    </button>
+                    <button class="guideline p-3 bg-white rounded-lg shadow-sm" data-guideline="6">
+                        <span class="level level-autonomy">AUTONOMIA</span>
+                        <h4 class="text-md font-semibold mb-1">2.3 Estruturas visuais</h4>
+                        <p class="text-gray-700 text-sm">Desenvolver linguagem visual própria e capacidade de comunicação gráfica.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categoria 3: EDUCOMUNICAÇÃO ESCRITA E EDITORIAL -->
+            <div class="category-card category-3 rounded-lg">
+                 <button class="category-header p-4 w-full flex justify-between items-center" data-target="#content-3" aria-expanded="false" aria-controls="content-3">
+                    <div>
+                        <h2 class="text-lg font-bold">Educomunicação</h2>
+                        <h3 class="text-xl font-bold">3. ESCRITA E EDITORIAL</h3>
+                        <p class="mt-2 opacity-90 text-sm text-left">
+                            Imprensa Jovem, Jornal Escolar, Revista Escolar
+                        </p>
+                    </div>
+                    <svg class="accordion-icon h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div id="content-3" class="guidelines-content p-4 md:p-4">
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="7">
+                        <span class="level level-roles">PAPÉIS</span>
+                        <h4 class="text-md font-semibold mb-1">3.1 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Criar redações inclusivas com funções diversificadas para todos.</p>
+                    </button>
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="8">
+                        <span class="level level-resources">RECURSOS</span>
+                        <h4 class="text-md font-semibold mb-1">3.2 Aplicações para a permanência</h4>
+                        <p class="text-gray-700 text-sm">Estabelecer cronogramas visuais e dividir tarefas em etapas gerenciáveis.</p>
+                    </button>
+                    <button class="guideline p-3 bg-white rounded-lg shadow-sm" data-guideline="9">
+                        <span class="level level-autonomy">AUTONOMIA</span>
+                        <h4 class="text-md font-semibold mb-1">3.3 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Desenvolver critérios próprios para seleção e edição de conteúdos.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categoria 4: EDUCOMUNICAÇÃO DIGITAL E TRANSMÍDIA -->
+            <div class="category-card category-4 rounded-lg">
+                 <button class="category-header p-4 text-white w-full flex justify-between items-center" data-target="#content-4" aria-expanded="false" aria-controls="content-4">
+                    <div>
+                        <h2 class="text-lg font-bold">Educomunicação</h2>
+                        <h3 class="text-xl font-bold">4. DIGITAL E TRANSMÍDIA</h3>
+                        <p class="mt-2 opacity-90 text-sm text-left">
+                            Blog e Mídias Sociais
+                        </p>
+                    </div>
+                    <svg class="accordion-icon h-6 w-6 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div id="content-4" class="guidelines-content p-4 md:p-4">
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="10">
+                        <span class="level level-roles">PAPÉIS</span>
+                        <h4 class="text-md font-semibold mb-1">4.1 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Garantir que conteúdos digitais sejam acessíveis em múltiplos formatos.</p>
+                    </button>
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="11">
+                        <span class="level level-resources">RECURSOS</span>
+                        <h4 class="text-md font-semibold mb-1">4.2 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Oferecer templates e tutoriais para criação de conteúdo digital acessível.</p>
+                    </button>
+                    <button class="guideline p-3 bg-white rounded-lg shadow-sm" data-guideline="12">
+                        <span class="level level-autonomy">AUTONOMIA</span>
+                        <h4 class="text-md font-semibold mb-1">4.3 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Desenvolver capacidade de planejar comunicação em múltiplas plataformas.</p>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Categoria 5: COMUNICAÇÃO CRÍTICA E ANALÍTICA -->
+            <div class="category-card category-5 rounded-lg">
+                 <button class="category-header p-4 w-full flex justify-between items-center" data-target="#content-5" aria-expanded="false" aria-controls="content-5">
+                    <div>
+                        <h2 class="text-lg font-bold">Educomunicação</h2>
+                        <h3 class="text-xl font-bold">5. CRÍTICA E ANALÍTICA</h3>
+                        <p class="mt-2 opacity-90 text-sm text-left">
+                            Leitura crítica da Mídia – Desinformação e Fakenews
+                        </p>
+                    </div>
+                    <svg class="accordion-icon h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                </button>
+                <div id="content-5" class="guidelines-content p-4 md:p-4">
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="13">
+                        <span class="level level-roles">PAPÉIS</span>
+                        <h4 class="text-md font-semibold mb-1">5.1 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Criar equipes diversas para checagem de informações com múltiplas perspectivas.</p>
+                    </button>
+                    <button class="guideline p-3 mb-3 bg-white rounded-lg shadow-sm" data-guideline="14">
+                        <span class="level level-resources">RECURSOS</span>
+                        <h4 class="text-md font-semibold mb-1">5.2 Apoio para a análise</h4>
+                        <p class="text-gray-700 text-sm">Disponibilizar checklists e guias visuais para verificação de informações.</p>
+                    </button>
+                    <button class="guideline p-3 bg-white rounded-lg shadow-sm" data-guideline="15">
+                        <span class="level level-autonomy">AUTONOMIA</span>
+                        <h4 class="text-md font-semibold mb-1">5.3 Opções para percepção</h4>
+                        <p class="text-gray-700 text-sm">Desenvolver sistema pessoal de verificação e análise de informações.</p>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Modal para detalhes -->
+    <div id="modal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+        <div class="bg-white rounded-lg max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold text-gray-800"></h3>
+                    <button id="close-modal" class="text-gray-500 hover:text-gray-700" aria-label="Fechar modal">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <div id="modal-content" class="text-gray-700 text-sm space-y-4"></div>
+                
+                <!-- Gemini Feature Start -->
+                <div id="ai-feature-container" class="mt-6 pt-6 border-t border-gray-200 hidden">
+                     <button id="generate-idea-btn" class="w-full bg-purple-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-purple-700 transition duration-300 flex items-center justify-center shadow-lg transform hover:scale-105">
+                        <svg class="mr-2 h-6 w-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3.5 2 2.1 4.9L10.5 9l-4.9 2.1L3.5 16l-2.1-4.9L-1.5 9l4.9-2.1L3.5 2z"/><path d="m14 2 2.1 4.9L21 9l-4.9 2.1L14 16l-2.1-4.9L7 9l4.9-2.1L14 2z"/><path d="m21 15-2.1-4.9L14 8"/><path d="m3.5 22 2.1-4.9L10.5 15l-4.9-2.1L3.5 8l-2.1 4.9L-1.5 15l4.9 2.1L3.5 22z"/></svg>
+                        ✨ Gerar Ideia de Atividade com IA
+                    </button>
+                    <div id="gemini-response-container" class="mt-4 p-4 border border-purple-200 rounded-lg bg-purple-50 hidden" aria-live="polite">
+                        <h5 class="font-semibold mb-2 text-purple-800">Sugestão da IA:</h5>
+                        <div id="gemini-content" class="text-gray-700 text-sm"></div>
+                        <div id="gemini-loading" class="text-purple-700 text-sm flex items-center">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-purple-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Gerando uma nova ideia para você...
+                        </div>
+                         <button id="detalhar-ideia-btn" class="mt-4 w-full bg-green-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-green-700 transition duration-300 flex items-center justify-center shadow hidden">
+                            <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            ✨ Detalhar esta Atividade
+                        </button>
+                    </div>
+
+                    <div id="gemini-detailed-response-container" class="mt-4 p-4 border border-green-200 rounded-lg bg-green-50 hidden" aria-live="polite">
+                        <h5 class="font-semibold mb-2 text-green-800">Plano de Atividade Detalhado:</h5>
+                        <div id="gemini-detailed-content" class="text-gray-700 text-sm space-y-3"></div>
+                        <div id="gemini-detailed-loading" class="text-green-700 text-sm flex items-center">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-green-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Elaborando o plano de atividade...
+                        </div>
+                        <button id="criar-avaliacao-btn" class="mt-4 w-full bg-blue-600 text-white font-bold py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-300 flex items-center justify-center shadow hidden">
+                           <svg class="mr-2 h-5 w-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                            ✨ Criar Critérios de Avaliação
+                        </button>
+                    </div>
+                     <div id="gemini-assessment-container" class="mt-4 p-4 border border-blue-200 rounded-lg bg-blue-50 hidden" aria-live="polite">
+                        <h5 class="font-semibold mb-2 text-blue-800">Critérios de Avaliação Sugeridos:</h5>
+                        <div id="gemini-assessment-content" class="text-gray-700 text-sm space-y-3"></div>
+                        <div id="gemini-assessment-loading" class="text-blue-700 text-sm flex items-center">
+                            <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-blue-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                               <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Criando critérios de avaliação inclusivos...
+                        </div>
+                    </div>
+                </div>
+                <!-- Gemini Feature End -->
+            </div>
+        </div>
+    </div>
+    
+    <footer class="max-w-7xl mx-auto mt-12 text-center text-gray-600 text-sm">
+        <p><a href="https://profei.unifesp.br/" target="_blank" class="text-blue-600 hover:underline">Universidade Federal de São Paulo | Mestrado Profissional em Educação Inclusiva (PROFEI)</a></p>
+        <p class="mt-2">Inspirado nas diretrizes para o Desenho Universal para Aprendizagem (<a href="https://udlguidelines.cast.org/" target="_blank" class="text-blue-600 hover:underline">CAST, 2024</a>) | por <a href="http://lattes.cnpq.br/7631116769381700" target="_blank" class="text-blue-600 hover:underline">Clayton Ferreira dos Santos Scarcella</a> sob orientação de <a href="http://lattes.cnpq.br/3243275619679099" target="_blank" class="text-blue-600 hover:underline">Leandro Key Higuchi Yanaze</a></p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Conteúdo detalhado para cada diretriz
+            const guidelinesDetails = {
+                "1":{title:"1.1 Opções de atuação",content:`<p class="mb-4">Garanta que o audiovisual e sonoro seja igualmente oferecido para todos os estudantes, independentemente de suas habilidades sensoriais.</p><h4 class="font-semibold mb-2">Arte e Videoperformance:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Performance artist:</strong> Desenvolve ações corporais com elementos audiovisuais.</li><li><strong>Videomaker experimental:</strong> Grava instalações interdisciplinares (arte+tecnologia).</li><li><strong>Compositor sonoro:</strong> Cria trilhas para videoperformances.</li><li><strong>Diretor de arte:</strong> Concebe figurinos, adereços e cenários.</li></ul><h4 class="font-semibold mb-2">Cinema e Cineclube:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Curador:</strong> Seleciona filmes alinhados a temáticas (Cinema Negro, Direitos Humanos).</li><li><strong>Mediador de debates:</strong> Facilita discussões pós-exibição.</li><li><strong>Pesquisador:</strong> Investiga contextos históricos/sociais das obras.</li><li><strong>Crítico cinematográfico:</strong> Produz resenhas para veículos da escola.</li></ul><h4 class="font-semibold mb-2">Produção Audiovisual:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Roteirista:</strong> Desenvolve narrativas para curtas e animações.</li><li><strong>Diretor:</strong> Coordena equipes técnicas e artísticas.</li><li><strong>Editor de vídeo:</strong> Monta cenas e aplica efeitos (stop motion, animações).</li><li><strong>Cenógrafo/Figurinista:</strong> Cria ambientes e concepções visuais.</li><li><strong>Produtor de festival:</strong> Organiza mostras competitivas de cinema estudantil.</li></ul><h4 class="font-semibold mb-2">Rádio Escola:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Roteirista:</strong> Cria scripts para programas, radionovelas e podcasts.</li><li><strong>Operador de áudio:</strong> Controla equipamentos e edita trilhas sonoras.</li><li><strong>Repórter de campo:</strong> Produz matérias externas (entrevistas, coberturas).</li><li><strong>Diretor artístico:</strong> Organiza grades de programação e coordena equipes.</li><li><strong>Sonoplasta:</strong> Seleciona efeitos sonoros e trilhas musicais.</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Rádio Escola, além da equipe de locução e produção, crie funções específicas para transcrição e adaptação visual do conteúdo sonoro. Estudantes com diferentes habilidades podem assumir papéis complementares: enquanto alguns trabalham com locução, outros podem criar infográficos que representem visualmente o conteúdo do programa, ou transcrever entrevistas para formato texto. Isso garante que o conteúdo seja acessível tanto para ouvintes quanto para estudantes surdos ou com deficiência auditiva.</p>`},
+                "2":{title:"1.2 Suporte para criação",content:`<p class="mb-4">Facilite a produção da linguagem específica do audiovisual e do rádio, tornando-a acessível a todos os estudantes.</p><h4 class="font-semibold mb-2">Edição de Áudio:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.audacityteam.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Audacity</strong></a>: Editor de áudio completo com suporte a leitores de tela</li><li><a href="https://www.apple.com/mac/garageband/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>GarageBand (Mac)</strong></a>: Ferramenta intuitiva para gravação e edição</li><li><a href="https://www.ocenaudio.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Ocenaudio</strong></a>: Editor simples e acessível para iniciantes</li></ul><h4 class="font-semibold mb-2">Edição de Vídeo:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.capcut.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Capcut</strong></a>: Interface simples com suporte a tecnologias assistivas</li><li><a href="https://shotcut.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Shotcut</strong></a>: Software multiplataforma com recursos inclusivos</li><li><a href="https://kdenlive.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Kdenlive</strong></a>: Editor open-source com interface personalizável</li></ul><h4 class="font-semibold mb-2">Gravação e Transmissão:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://obsproject.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>OBS Studio</strong></a>: Para transmissões ao vivo com legendas em tempo real</li><li><a href="https://streamyard.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>StreamYard</strong></a>: Plataforma para transmissão simultânea e interação</li></ul><h4 class="font-semibold mb-2">Síntese de Voz e Reconhecimento:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="http://espeak.sourceforge.net/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>eSpeak</strong></a>: Sintetizador de voz multilíngue</li><li><a href="http://www.cstr.ed.ac.uk/projects/festival/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Festival Speech Synthesis</strong></a>: Sistema completo de síntese</li></ul><h4 class="font-semibold mb-2">Recursos para LIBRAS:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.gov.br/vlibras/pt-br" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>VLibras</strong></a>: Suite governamental brasileira para tradução LIBRAS</li><li><a href="https://www.handtalk.me/br/aplicativo/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Hand Talk</strong></a> (versão básica): Tradutor automático com avatar 3D</li><li><a href="https://www.spreadthesign.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Spread Signs</strong></a>: Dicionário internacional de línguas de sinais</li><li><a href="https://play.google.com/store/apps/details?id=br.com.icom.smped.android&hl=pt_BR&pli=1" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>CIL-SMPED</strong></a>: aplicativo que possibilita um intérprete de libras para mediar a comunicação entre pessoas surdas ou com deficiência auditiva e ouvintes.</li></ul><h4 class="font-semibold mb-2">Janela de LIBRAS:</h4><p>Se a unidade escolar conta com intérprete, peça apoio para que faça a interpretação dos materiais audiovisuais. Para isso, uma dica é que grave o profissional intérprete em um fundo de cor sólida (como uma parede toda branca) e, utilizando algum recurso de edição de vídeo, insira essa gravação como uma camada a mais no vídeo original, no canto inferior direito.</p><h4 class="font-semibold mb-2">Legendagem:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="http://www.aegisub.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Aegisub</strong></a>: Software avançado para legendas sincronizadas</li><li><a href="https://amara.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Amara</strong></a>: Plataforma colaborativa para legendagem</li><li><a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>YouTube Studio</strong></a>: Legendagem automática e manual</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Para um projeto de Produção Audiovisual, crie recursos visuais que expliquem conceitos técnicos: storyboards-modelo com exemplos de diferentes tipos de planos; cartões visuais com vocabulário cinematográfico; tutoriais em vídeo com legendas e narração sobre técnicas de filmagem; e roteiros estruturados com códigos de cores para diferentes elementos (diálogos, ações, transições). Estes recursos apoiam estudantes com diferentes estilos de aprendizagem e barreiras comunicativas a compreenderem a linguagem audiovisual.</p>`},
+                "3":{title:"1.3 Opções para percepção",content:`<p class="mb-4">Fomente a comunicação inclusiva e acessível em seu projeto. Desenvolva habilidades para que todos os estudantes possam analisar criticamente, do ponto de vista da equidade de acesso, produções audiovisuais e sonoras.</p><h4 class="font-semibold mb-2">Estratégias de acessibilidade:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Comece com gravações individuais em ambiente controlado</li><li>Permita edição e regravação quantas vezes necessário</li><li>Ofereça roteiros estruturados para reduzir ansiedade</li><li>Use técnicas de aquecimento vocal e relaxamento</li><li>Crie ambiente sem pressão temporal</li><li>Utilize ferramentas visuais como espectrogramas para "ver" o som</li><li>Use técnicas de fala ritmada com metrônomo</li></ul><h4 class="font-semibold mb-2">Sugira funções alternativas dentro do projeto:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Produção musical e sonoplastia (criação de vinhetas e efeitos)</li><li>Pesquisa e redação de roteiros</li><li>Edição de áudio e pós-produção</li><li>Operação técnica de equipamentos</li><li>Curadoria musical e seleção de conteúdos</li><li>Criação de conteúdo visual para acompanhar programas</li></ul><h4 class="font-semibold mb-2">Produza materiais de forma inclusiva para todas as pessoas:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Insira Legendas, Libras (podcasts no formato videocast) e Audiodescrição</li><li>Crie roteiros com descrições visuais detalhadas</li><li>Desenvolva programas sobre temas de interesse específico dos estudantes</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Na criação de um podcast utilizando o StreamYard, faça a transmissão utilizando o Youtube, Facebook ou outra plataforma que garanta a inserção de legendas. Se for possível, inclua intérprete da Língua Brasileira de Sinais. Isso tornará o produto midiático mais acessível a todos, como aqueles que estão em um lugar barulhento ou sem fone de ouvido e estão impedidos de escutar o material naquela ocasião.</p>`},
+                "4":{title:"2.1 Opções para percepção",content:`<p class="mb-4">Permita que cada estudante utilize meios visuais e gráficos de expressão adequados às suas habilidades comunicativas.</p><h4 class="font-semibold mb-2">Blog e Mídias Sociais:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Estrategista digital:</strong> Planeja calendários de postagens.</li><li><strong>Designer de cards:</strong> Produz peças para Instagram/WhatsApp.</li><li><strong>Engajador de comunidade:</strong> Modera comentários e fóruns.</li><li><strong>Analista de SEO:</strong> Otimiza textos para mecanismos de busca.</li></ul><h4 class="font-semibold mb-2">Fanzine:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Artista gráfico:</strong> Produz colagens, xilogravuras e ilustrações manuais.</li><li><strong>Poeta/Contista:</strong> Contribui com textos autorais.</li><li><strong>Distribuidor:</strong> Organiza feiras de troca e pontos de divulgação.</li></ul><h4 class="font-semibold mb-2">Fotografia:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Fotógrafo documental:</strong> Registra eventos cotidianos da escola.</li><li><strong>Editor fotográfico:</strong> Seleciona e trata imagens.</li><li><strong>Expositor:</strong> Organiza mostras temáticas (retratos, paisagens urbanas).</li></ul><h4 class="font-semibold mb-2">História em Quadrinhos:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Roteirista de HQ:</strong> Desenvolve tramas e diálogos.</li><li><strong>Desenhista:</strong> Cria personagens e cenários (mangá, fotonovela).</li><li><strong>Colorista:</strong> Aplica técnicas digitais/manuais de colorização.</li></ul><h4 class="font-semibold mb-2">Jornal Escolar:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter investigativo:</strong> Apura temas relevantes para a comunidade.</li><li><strong>Editor-chefe:</strong> Define linha editorial e supervisiona equipes.</li><li><strong>Diagramador:</strong> Projeta layout (impresso/digital) usando ferramentas como Canva.</li><li><strong>Colunista:</strong> Escreve seções fixas (cultura, esportes, opinião).</li><li><strong>Revisor:</strong> Checa textos quanto a clareza e precisão.</li></ul><h4 class="font-semibold mb-2">Jornal Mural:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Designer gráfico:</strong> Cria peças visuais para murais físicos/digitais.</li><li><strong>Pesquisador visual:</strong> Seleciona infográficos e dados para divulgação.</li><li><strong>Curador temático:</strong> Organiza conteúdos por áreas (cultural, acadêmica, social).</li></ul><h4 class="font-semibold mb-2">Revista Escolar:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Editor de seção:</strong> Coordena cadernos (entrevistas, HQ, poesia).</li><li><strong>Ilustrador:</strong> Cria artes para reportagens e contos.</li><li><strong>Repórter especializado:</strong> Produz matérias aprofundadas (educação, meio ambiente).</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de História em Quadrinhos, crie um sistema de produção colaborativa onde cada estudante contribui segundo suas habilidades: estudantes com facilidade para desenho podem ser ilustradores; aqueles com habilidades narrativas podem desenvolver roteiros; estudantes com dificuldades motoras podem trabalhar com roteiro ou colorização digital; estudantes não-verbais podem expressar-se através de ilustrações. Estas ideias permitem que todos participem do processo criativo, independentemente de suas barreiras comunicativas.</p>`},
+                "5":{title:"2.2 Ferramentas de criação",content:`<p class="mb-4">Disponibilize recursos e ferramentas para que todos possam produzir conteúdo visual e gráfico com qualidade.</p><h4 class="font-semibold mb-2">Edição de Imagem:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.gimp.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>GIMP</strong></a>: Editor profissional com suporte a tecnologias assistivas</li><li><a href="https://www.photopea.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Photopea</strong></a>: Editor online similar ao Photoshop</li><li><a href="https://pixlr.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Pixlr</strong></a>: Editor online gratuito com interface intuitiva</li></ul><h4 class="font-semibold mb-2">Design Gráfico:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Canva</strong></a> (plano gratuito): Interface simplificada para design</li><li><a href="https://www.figma.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Figma</strong></a> (plano gratuito): Design vetorial e colaborativo com acessibilidade</li><li><a href="https://inkscape.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Inkscape</strong></a>: Editor vetorial open-source</li></ul><h4 class="font-semibold mb-2">Criação de Quadrinhos:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.pixton.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Pixton</strong></a> (versão educacional): Criação de quadrinhos online</li><li><a href="https://www.canva.com/create/comic-strips/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Canva Comic Strip</strong></a>: Templates específicos para HQs</li></ul><h4 class="font-semibold mb-2">Recursos Táteis e Braille:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="http://intervox.nce.ufrj.br/brfacil/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Braille Fácil</strong></a>: Conversor gratuito de texto para Braille</li><li><a href="https://www.nvaccess.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>NVDA</strong></a>: Leitor de tela gratuito com suporte Braille</li></ul><h4 class="font-semibold mb-2">Ferramentas de Acessibilidade Visual:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.microsoft.com/en-us/ai/seeing-ai" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Seeing AI (Microsoft)</strong></a>: Reconhecimento de imagem e texto</li><li><a href="https://www.bemyeyes.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Be My Eyes</strong></a>: Assistência visual colaborativa</li><li><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.accessibility.reveal" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Lookout (Google)</strong></a>: Assistência visual por IA</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Ao fazer uma postagem em rede social sobre a Festa Junina, utilize elementos visuais como a fogueira, o balão e o chapéu de palha para facilitar o entendimento de todos. Além disso, na legenda da postagem, insira o #ParaTodosVerem, que é a descrição textual do que há na postagem.</p>`},
+                "6":{title:"2.3 Estruturas visuais",content:`<p class="mb-4">Desenvolva progressivamente habilidades para comunicação visual e gráfica que gere interesse e pertencimento.</p><h4 class="font-semibold mb-2">Estratégias de acessibilidade:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Prefira postagens a partir dos perfis institucionais da escola</li><li>Valorize fotografias que não mostrem rostos diretamente</li><li>Desenvolva narrativas visuais sem autorrepresentação</li><li>Ofereça colaboração em projetos de grupo</li><li>Desenvolva identidade visual através de símbolos</li><li>Em postagens, dê riqueza de detalhes nas legendas</li><li>Use cores e contrastes para comunicar emoções</li><li>Ofereça ferramentas de design simplificadas, como o Pixton</li><li>Desenvolva projetos com etapas objetivas e claras</li></ul><h4 class="font-semibold mb-2">Sugira funções alternativas dentro do projeto:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Editor de legendas</li><li>Curador de emojis e símbolos para comunicação alternativa</li><li>Planejador de narrativas visuais sequenciais (como o carrossel do Instagram)</li></ul><h4 class="font-semibold mb-2">Produza materiais de forma inclusiva para todas as pessoas:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Nas postagens, use legendas para facilitar o entendimento de todos</li><li>Não se esqueça do "#ParaTodosVerem", facilitando o acesso ao conteúdo</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Jornal Mural, estabeleça uma progressão de autonomia: inicialmente, ofereça templates estruturados com espaços definidos para cada elemento; depois, avance para modelos semi-estruturados onde os estudantes tomam algumas decisões de design; finalmente, promova a criação autônoma de layouts.</p>`},
+                "7":{title:"3.1 Opções para percepção",content:`<p class="mb-4">Crie ambientes editoriais inclusivos onde todos se sintam valorizados e motivados a participar, independente de suas formas de comunicação.</p><h4 class="font-semibold mb-2">Fanzine:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Artista gráfico:</strong> Produz colagens, xilogravuras e ilustrações manuais.</li><li><strong>Poeta/Contista:</strong> Contribui com textos autorais.</li><li><strong>Distribuidor:</strong> Organiza feiras de troca e pontos de divulgação.</li></ul><h4 class="font-semibold mb-2">História em Quadrinhos:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Roteirista de HQ:</strong> Desenvolve tramas e diálogos.</li><li><strong>Desenhista:</strong> Cria personagens e cenários (mangá, fotonovela).</li><li><strong>Colorista:</strong> Aplica técnicas digitais/manuais de colorização.</li><li><strong>Editor de arte:</strong> Integra linguagens visuais e textuais.</li></ul><h4 class="font-semibold mb-2">Imprensa Jovem:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter multimídia:</strong> Apura fatos, realiza entrevistas e produz notícias.</li><li><strong>Editor de conteúdo:</strong> Seleciona pautas e revisa materiais.</li><li><strong>Produtor audiovisual:</strong> Grava e edita vídeos (VT, reels, documentários).</li><li><strong>Social media:</strong> Gerencia redes sociais e métricas de engajamento.</li><li><strong>Fotógrafo documental:</strong> Registra eventos escolares/comunitários.</li><li><strong>Locutor/apresentador:</strong> Narra reportagens e conduz programas.</li></ul><h4 class="font-semibold mb-2">Jornal Escolar:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter investigativo:</strong> Apura temas relevantes para a comunidade.</li><li><strong>Editor-chefe:</strong> Define linha editorial e supervisiona equipes.</li><li><strong>Diagramador:</strong> Projeta layout (impresso/digital) usando ferramentas como Canva.</li><li><strong>Colunista:</strong> Escreve seções fixas (cultura, esportes, opinião).</li><li><strong>Revisor:</strong> Checa textos quanto a clareza e precisão.</li></ul><h4 class="font-semibold mb-2">Jornal Mural:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Designer gráfico:</strong> Cria peças visuais para murais físicos/digitais.</li><li><strong>Pesquisador visual:</strong> Seleciona infográficos e dados para divulgação.</li><li><strong>Curador temático:</strong> Organiza conteúdos por áreas (cultural, acadêmica, social).</li></ul><h4 class="font-semibold mb-2">Revista Escolar:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Editor de seção:</strong> Coordena cadernos (entrevistas, HQ, poesia).</li><li><strong>Ilustrador:</strong> Cria artes para reportagens e contos.</li><li><strong>Repórter especializado:</strong> Produz matérias aprofundadas (educação, meio ambiente).</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Imprensa Jovem, crie uma redação inclusiva com papéis diversificados que valorizem diferentes habilidades. Leve em consideração que estudantes com barreiras de comunicação também podem ser repórteres e entrevistadores, seja utilizando algum recurso de apoio, maior tempo de gravação ou mesmo utilizando a sua identidade comunicativa ou linguística.</p>`},
+                "8":{title:"3.2 Aplicações para a permanência",content:`<p class="mb-4">Mantenha o engajamento em projetos editoriais através de metas claras, feedback constante e celebração de cada pequena conquista do estudante.</p><h4 class="font-semibold mb-2">Editores de Texto Acessíveis:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.libreoffice.org/discover/writer/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>LibreOffice Writer</strong></a>: Suite completa com recursos de acessibilidade</li><li><a href="https://www.google.com/docs/about/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Google Docs</strong></a>: Editor colaborativo com suporte a tecnologias assistivas</li><li><a href="https://www.microsoft.com/en-us/microsoft-365/free-office-online-for-the-web" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Microsoft Word Online</strong></a>: Versão gratuita com recursos inclusivos</li><li><a href="https://www.notion.so/product/ai" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Notion.ai</strong></a> (plano pessoal): I.A. de organização e escrita estruturada</li></ul><h4 class="font-semibold mb-2">Comunicação Aumentativa e Alternativa (CAA):</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://arasaac.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>ARASAAC</strong></a>: Portal com recursos gratuitos para CAA</li></ul><h4 class="font-semibold mb-2">Correção e Apoio à Escrita:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://languagetool.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>LanguageTool</strong></a>: Corretor gramatical multilíngue</li><li><a href="https://www.grammarly.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Grammarly</strong></a> (plano básico): I.A. para correção em inglês</li></ul><h4 class="font-semibold mb-2">Recursos para Dislexia e Dificuldades de Leitura:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://play.google.com/store/apps/details?id=com.hyperionics.avar" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>@Voice</strong></a> (versão básica): Leitor de texto</li><li><a href="https://www.microsoft.com/en-us/microsoft-365/lens" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Microsoft Lens</strong></a>: Lê em voz alta texto em imagens</li></ul><h4 class="font-semibold mb-2">Ferramentas de Organização Textual:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://www.mindmeister.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Mindmeister</strong></a> (plano básico): Mapas mentais colaborativos</li><li><a href="https://www.xmind.net/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>XMind</strong></a> (versão básica): Criação de mapas conceituais</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Para um projeto de Jornal Escolar, implemente recursos de suporte ao esforço: cronogramas visuais com etapas claramente definidas; checklists personalizados para cada função; sistema de colaboração onde estudantes trabalham em pares complementares; reuniões regulares de feedback com comunicação acessível (visual, verbal ou escrita); e celebração visível de cada edição publicada. Para estudantes com ansiedade ou dificuldades executivas, ofereça planejadores detalhados e lembretes visuais que ajudem a gerenciar o tempo e as tarefas.</p>`},
+                "9":{title:"3.3 Opções para percepção",content:`<p class="mb-4">Estimule a reflexão sobre o próprio processo editorial e o desenvolvimento de critérios pessoais para seleção e edição de conteúdos.</p><h4 class="font-semibold mb-2">Estratégias de acessibilidade:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Avalie o uso de pseudônimos e nomes fictícios</li><li>Pondere a utilização de seções anônimas para opiniões pessoais</li><li>Ofereça formatos de escrita criativa e ficcional</li><li>Desenvolva colaborações escritas em grupo</li><li>Valorize a escrita como forma de comunicação preferencial</li></ul><h4 class="font-semibold mb-2">Sugira funções alternativas dentro do projeto:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Desenhista de histórias em quadrinhos</li><li>Desenvolvedor de fanzines temáticos</li><li>Repórter de entrevistas escritas</li><li>Cronista de resenhas e escritas críticas</li><li>Pesquisador de curiosidades e fatos interessantes</li></ul><h4 class="font-semibold mb-2">Produza materiais de forma inclusiva para todas as pessoas:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Use linguagem simples e direta sempre que possível</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Revista Escolar, promova o desenvolvimento da autorregulação editorial através de algumas práticas reflexivas: diários de processo em formato escolhido pelo estudante (escrito, áudio, visual); sessões de feedback onde cada um apresenta seu trabalho e explica suas escolhas editoriais; e construção coletiva de critérios de qualidade que são revisitados e refinados ao longo do tempo. Ofereça ferramentas visuais de autoavaliação que gradualmente se tornam mais complexas conforme desenvolvem autonomia crítica.</p>`},
+                "10":{title:"4.1 Opções para percepção",content:`<p class="mb-4">Garanta que a comunicação digital e transmídia seja ocupada por todos, em múltiplos formatos.</p><h4 class="font-semibold mb-2">Imprensa Jovem:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter multimídia:</strong> Apura fatos, realiza entrevistas e produz notícias.</li><li><strong>Editor de conteúdo:</strong> Seleciona pautas e revisa materiais.</li><li><strong>Produtor audiovisual:</strong> Grava e edita vídeos (VT, reels, documentários).</li><li><strong>Social media manager:</strong> Gerencia redes sociais e métricas de engajamento.</li><li><strong>Fotógrafo documental:</strong> Registra eventos escolares/comunitários.</li><li><strong>Locutor/apresentador:</strong> Narra reportagens e conduz programas.</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Blog e Mídias Sociais, crie uma equipe com papéis específicos de acessibilidade: um grupo responsável por criar descrições detalhadas de imagens para leitores de tela; outro encarregado de legendar vídeos; e um terceiro focado em verificar se o conteúdo é navegável por teclado e compatível com tecnologias assistivas. Estudantes com diferentes habilidades podem assumir papéis complementares, garantindo que todo conteúdo publicado seja acessível a todos os públicos, independentemente de suas barreiras comunicativas.</p>`},
+                "11":{title:"4.2 Opções para percepção",content:`<p class="mb-4">Ofereça recursos e ferramentas para criação de conteúdo digital</p><h4 class="font-semibold mb-2">Plataformas de Publicação:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://wordpress.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>WordPress.com</strong></a>: Criação de blogs e sites</li><li><a href="https://www.blogger.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Blogger</strong></a>: Plataforma gratuita do Google</li><li><a href="https://medium.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Medium</strong></a>: Publicação de artigos e ensaios</li><li><a href="https://www.wix.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Wix</strong></a> (plano gratuito): Criação de sites com templates</li></ul><h4 class="font-semibold mb-2">Redes Sociais e Comunidades:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://pt-br.padlet.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Padlet</strong></a>: Murais colaborativos para participação verbal e não-verbal</li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Instagram</strong></a>: Vídeos assíncronos para expressão gradual</li></ul><h4 class="font-semibold mb-2">Criação de Conteúdo Multimídia:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://podcasters.spotify.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Spotify Creators</strong></a>: Criação e distribuição de podcasts</li><li><a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Canva</strong></a> (templates para redes sociais): Criação de posts</li><li><a href="https://giphy.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>GIPHY</strong></a>: Criação de GIFs e memes</li></ul><h4 class="font-semibold mb-2">Recursos de Acessibilidade Web:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>WAVE</strong></a>: Avaliador de acessibilidade web</li><li><a href="https://developer.chrome.com/docs/lighthouse/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Lighthouse</strong></a>: Auditoria de acessibilidade no Chrome</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de Blog, desde o início adote a prática do uso de tags e metatags, principalmente com textos que descrevam as imagens. Ofereça templates de posts pré-estruturados com espaços definidos para cada elemento; checklists visuais de acessibilidade para verificar antes da publicação; e bancos de imagens e ícones acessíveis. Crie guias visuais passo a passo com capturas de tela e marcações coloridas que facilitem o uso das ferramentas.</p>`},
+                "12":{title:"4.3 Opções para percepção",content:`<p class="mb-4">Desenvolva capacidade de planejar comunicação em múltiplas plataformas, adaptando conteúdos para diferentes meios e públicos.</p><h4 class="font-semibold mb-2">Estratégias de acessibilidade:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Ofereça moderação de comentários</li><li>Crie espaços de interação controlados</li><li>Produção de conteúdo visual sem a obrigatoriedade de aparição pessoal</li><li>Use vídeos com legendas e LIBRAS</li><li>Trabalhe expressões corporais, emojis e símbolos como linguagem</li></ul><h4 class="font-semibold mb-2">Sugira funções alternativas dentro do projeto:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Produção musical e sonoplastia (criação de vinhetas e efeitos)</li><li>Pesquisa e redação de roteiros</li><li>Edição e pós-produção</li><li>Operação técnica de equipamentos</li><li>Curadoria e seleção de pautas</li><li>Criação de conteúdo visual para acompanhar programas</li></ul><h4 class="font-semibold mb-2">Produza materiais de forma inclusiva para todas as pessoas:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Use vídeos com legendas e LIBRAS</li><li>Desenvolva lives com interpretação simultânea</li><li>Não se esqueça do "#ParaTodosVerem", facilitando o acesso ao conteúdo</li><li>Use linguagem simples e direta</li><li>Use emojis e símbolos como linguagem</li><li>Crie calendários de postagem regulares com hashtags organizadas</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto transmídia, como a agência de notícias Imprensa Jovem, desenvolva progressivamente a autonomia: comece com exercícios guiados onde os estudantes adaptam um mesmo conteúdo para diferentes plataformas (blog, Instagram, TikTok) seguindo modelos; avance para planejamentos semi-estruturados onde tomam algumas decisões estratégicas; e culmine com o desenvolvimento autônomo de campanhas transmídia completas. Oportunize e valorize várias formas de comunicação, para contemplar, incluir e potencializar a comunicação e expressão de todos os estudantes.</p>`},
+                "13":{title:"5.1 Opções para percepção",content:`<p class="mb-4">Crie equipes diversas para checagem de informações, garantindo múltiplas perspectivas na análise crítica de conteúdos.</p><h4 class="font-semibold mb-2">Cinema e Cineclube:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Curador:</strong> Seleciona filmes alinhados a temáticas do Currículo da Cidade.</li><li><strong>Mediador de debates:</strong> Facilita discussões pós-exibição.</li><li><strong>Pesquisador:</strong> Investiga contextos históricos/sociais das obras.</li><li><strong>Crítico cinematográfico:</strong> Produz resenhas para veículos da escola.</li></ul><h4 class="font-semibold mb-2">Imprensa Jovem:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter multimídia:</strong> Apura fatos, realiza entrevistas e produz notícias.</li><li><strong>Editor de conteúdo:</strong> Seleciona pautas e revisa materiais.</li><li><strong>Produtor audiovisual:</strong> Grava e edita vídeos (VT, reels, documentários).</li><li><strong>Social media:</strong> Gerencia redes sociais e métricas de engajamento.</li><li><strong>Fotógrafo documental:</strong> Registra eventos escolares/comunitários.</li><li><strong>Locutor/apresentador:</strong> Narra reportagens e conduz programas.</li></ul><h4 class="font-semibold mb-2">Jornal e Revista Escolar:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Repórter investigativo:</strong> Apura temas relevantes para a comunidade.</li><li><strong>Diagramador:</strong> Projeta layout (impresso/digital) usando ferramentas como Canva.</li><li><strong>Colunista:</strong> Escreve seções fixas (cultura, esportes, opinião).</li><li><strong>Revisor:</strong> Checa textos quanto a clareza e precisão.</li><li><strong>Editor de seção:</strong> Coordena cadernos (entrevistas, HQ, poesia).</li><li><strong>Ilustrador:</strong> Cria artes para reportagens e contos.</li><li><strong>Repórter especializado:</strong> Produz matérias aprofundadas (educação, meio ambiente).</li></ul><h4 class="font-semibold mb-2">Leitura Crítica da Mídia:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><strong>Fact-checker:</strong> Verifica notícias usando ferramentas de checagem.</li><li><strong>Analista de desinformação:</strong> Mapeia cadeias de fake news.</li><li><strong>Instrutor de AMI:</strong> Ministra pequenas oficinas estudantis sobre alfabetização midiática.</li><li><strong>Produtor de conteúdo educativo:</strong> Cria guias de checagem para redes sociais.</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de verificação de desinformação e fake news, crie uma "redação de fact-checking" com papéis diversificados: estudantes com facilidade para pesquisa podem ser responsáveis por buscar fontes confiáveis; aqueles com atenção a detalhes podem verificar inconsistências em imagens; estudantes com habilidades analíticas podem examinar o contexto. Utilize múltiplas formas de ação e expressão para apresentar as conclusões: através de um podcast, reportagem ou entrevista utilizando comunicação verbal, textual, Língua Brasileira de Sinais e pictogramas.</p>`},
+                "14":{title:"5.2 Apoio para a análise",content:`<p class="mb-4">Disponibilize recursos para apoiar o processo de verificação e análise crítica de informações.</p><h4 class="font-semibold mb-2">Verificação de Informações (Fact-checking):</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://toolbox.google.com/factcheck/explorer" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Google Fact Check Tools</strong></a>: Ferramentas de verificação</li><li><a href="https://www.invid-project.eu/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>InVID</strong></a>: Verificação de vídeos e imagens</li><li><a href="https://tineye.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>TinEye</strong></a>: Busca reversa de imagens</li></ul><h4 class="font-semibold mb-2">Análise de Mídia:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://trends.google.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Google Trends</strong></a>: Análise de tendências de busca</li><li><a href="https://archive.org/web/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Wayback Machine</strong></a>: Arquivo histórico da internet</li></ul><h4 class="font-semibold mb-2">Ferramentas de Curadoria:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://pt-br.padlet.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Padlet</strong></a>: Organização de conteúdo de texto, imagem, vídeo e voz</li><li><a href="https://wakelet.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Wakelet</strong></a>: Curadoria de conteúdo digital</li><li><a href="https://www.pearltrees.com/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Pearltrees</strong></a>: Organização visual de recursos</li></ul><h4 class="font-semibold mb-2">Recursos de Educação Midiática:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li><a href="https://educamidia.org.br/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>EducaMídia</strong></a>: plataforma criada para engajar toda a sociedade no processo de educação midiática</li><li><a href="https://www.vazafalsiane.com.br/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Vaza, Falsiane!</strong></a>: curso online para entender – e combater – fake news e desinformação</li><li><a href="https://mecred.mec.gov.br/recurso/366316?collectionId=16303" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline"><strong>Educação Digital e Midiática:</strong></a> como elaborar e implementar o currículo nas escolas</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Para um projeto de análise de desinformação, ofereça recursos adaptados: checklists visuais com perguntas-chave sobre a credibilidade da fonte; guias passo a passo para verificar a autenticidade de imagens; bancos de sites confiáveis organizados por temas; e fluxogramas de decisão que orientam o processo de verificação. Experimente criar versões simplificadas destes recursos com apoio visual e exemplos concretos, ofereça ferramentas que dividam o processo de verificação em etapas.</p>`},
+                "15":{title:"5.3 Opções para percepção",content:`<p class="mb-4">Desenvolva progressivamente a capacidade de análise autônoma e verificação independente de informações.</p><h4 class="font-semibold mb-2">Estratégias de acessibilidade:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Valorize todas as formas de resenhas e críticas: como as verbalizadas e as escritas</li><li>Crie formatos de análise estruturados, como questionários e formulários</li><li>Desenvolva análises comparativas</li><li>Ofereça templates para críticas</li><li>Use critérios objetivos e mensuráveis</li></ul><h4 class="font-semibold mb-2">Sugira funções alternativas dentro do projeto:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Curadoria de filmes e conteúdos</li><li>Pesquisa de dados e informações</li><li>Criação de materiais de apoio</li><li>Desenvolvimento de fichas técnicas</li><li>Organização de informações analíticas</li></ul><h4 class="font-semibold mb-2">Produza materiais de forma inclusiva para todas as pessoas:</h4><ul class="list-disc pl-5 mb-4 space-y-2"><li>Explore linguagem cinematográfica não-verbal</li><li>Use legendas descritivas para análise</li><li>Crie fichas de análise ilustradas (use símbolos e pictogramas)</li><li>Desenvolva análises colaborativas</li></ul><h4 class="font-semibold mb-2">Aplicação Prática:</h4><p>Em um projeto de alfabetização midiática, desenvolva progressivamente o pensamento crítico autônomo: comece com análises guiadas de exemplos claros de desinformação usando roteiros estruturados; avance para análises em grupo de casos mais ambíguos com menos suporte; e culmine com verificações independentes onde cada estudante desenvolve e aplica seus próprios critérios.</p>`}
+            };
+            
+            // --- Modal Elements ---
+            const modal = document.getElementById('modal');
+            const modalTitle = document.getElementById('modal-title');
+            const modalContent = document.getElementById('modal-content');
+            const closeModalBtn = document.getElementById('close-modal');
+            
+            // --- Gemini Feature Elements ---
+            const aiFeatureContainer = document.getElementById('ai-feature-container');
+            const generateIdeaBtn = document.getElementById('generate-idea-btn');
+            const geminiResponseContainer = document.getElementById('gemini-response-container');
+            const geminiContent = document.getElementById('gemini-content');
+            const geminiLoading = document.getElementById('gemini-loading');
+            
+            const detalharIdeiaBtn = document.getElementById('detalhar-ideia-btn');
+            const geminiDetailedResponseContainer = document.getElementById('gemini-detailed-response-container');
+            const geminiDetailedContent = document.getElementById('gemini-detailed-content');
+            const geminiDetailedLoading = document.getElementById('gemini-detailed-loading');
+
+            const criarAvaliacaoBtn = document.getElementById('criar-avaliacao-btn');
+            const geminiAssessmentContainer = document.getElementById('gemini-assessment-container');
+            const geminiAssessmentContent = document.getElementById('gemini-assessment-content');
+            const geminiAssessmentLoading = document.getElementById('gemini-assessment-loading');
+            
+            let currentGuidelineId = null;
+            let lastFocusedElement = null;
+            const autonomyGuidelines = ['3', '6', '9', '12', '15'];
+
+            // --- Accordion Logic ---
+            const accordionHeaders = document.querySelectorAll('.category-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    if (window.innerWidth > 768) return;
+                    const content = document.querySelector(header.dataset.target);
+                    const isExpanded = content.classList.contains('expanded');
+                    
+                    // Close all others
+                    document.querySelectorAll('.guidelines-content.expanded').forEach(openContent => {
+                        if (openContent !== content) {
+                           openContent.classList.remove('expanded');
+                           const otherHeader = openContent.previousElementSibling;
+                           otherHeader.setAttribute('aria-expanded', 'false');
+                           otherHeader.querySelector('.accordion-icon')?.classList.remove('expanded');
+                        }
+                    });
+
+                    // Toggle current
+                    content.classList.toggle('expanded');
+                    header.setAttribute('aria-expanded', !isExpanded);
+                    header.querySelector('.accordion-icon')?.classList.toggle('expanded', !isExpanded);
+                });
+            });
+
+            // --- Modal Logic ---
+            document.querySelectorAll('.guideline').forEach(guideline => {
+                guideline.addEventListener('click', (e) => {
+                    lastFocusedElement = e.currentTarget; // Store the button that was clicked
+                    currentGuidelineId = guideline.dataset.guideline;
+                    const details = guidelinesDetails[currentGuidelineId];
+                    modalTitle.textContent = details.title;
+                    modalContent.innerHTML = details.content;
+                    
+                    // Reset all Gemini sections
+                    geminiResponseContainer.classList.add('hidden');
+                    geminiContent.innerHTML = '';
+                    detalharIdeiaBtn.classList.add('hidden');
+                    geminiDetailedResponseContainer.classList.add('hidden');
+                    geminiDetailedContent.innerHTML = '';
+                    criarAvaliacaoBtn.classList.add('hidden');
+                    geminiAssessmentContainer.classList.add('hidden');
+                    geminiAssessmentContent.innerHTML = '';
+                    
+                    // Conditionally show/hide the AI feature container
+                    if (autonomyGuidelines.includes(currentGuidelineId)) {
+                        aiFeatureContainer.classList.remove('hidden');
+                    } else {
+                        aiFeatureContainer.classList.add('hidden');
+                    }
+                    
+                    modal.classList.remove('opacity-0', 'pointer-events-none');
+                    modal.setAttribute('aria-hidden', 'false');
+                    
+                    // Focus management
+                    setTimeout(() => closeModalBtn.focus(), 100);
+                    trapFocus(modal);
+                });
+            });
+            
+            const closeModalFunction = () => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+                modal.setAttribute('aria-hidden', 'true');
+                if (lastFocusedElement) {
+                    lastFocusedElement.focus(); // Return focus to the element that opened the modal
+                }
+            };
+
+            closeModalBtn.addEventListener('click', closeModalFunction);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModalFunction();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !modal.classList.contains('pointer-events-none')) {
+                    closeModalFunction();
+                }
+            });
+
+            function trapFocus(element) {
+                const focusableEls = element.querySelectorAll('a[href]:not([disabled]), button:not([disabled]), textarea:not([disabled]), input[type="text"]:not([disabled]), input[type="radio"]:not([disabled]), input[type="checkbox"]:not([disabled]), select:not([disabled])');
+                const firstFocusableEl = focusableEls[0];
+                const lastFocusableEl = focusableEls[focusableEls.length - 1];
+                const KEYCODE_TAB = 9;
+
+                element.addEventListener('keydown', function(e) {
+                    if (e.key !== 'Tab' && e.keyCode !== KEYCODE_TAB) {
+                        return;
+                    }
+
+                    if (e.shiftKey) /* shift + tab */ {
+                        if (document.activeElement === firstFocusableEl) {
+                            lastFocusableEl.focus();
+                            e.preventDefault();
+                        }
+                    } else /* tab */ {
+                        if (document.activeElement === lastFocusableEl) {
+                            firstFocusableEl.focus();
+                            e.preventDefault();
+                        }
+                    }
+                });
+            }
+
+
+            // --- Gemini API Feature Logic ---
+            async function callGemini(prompt) {
+                const chatHistory = [{ role: "user", parts: [{ text: prompt }] }];
+                const payload = { contents: chatHistory };
+                const apiKey = "";
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) throw new Error(`API error: ${response.status} ${response.statusText}`);
+                const result = await response.json();
+                if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    return result.candidates[0].content.parts[0].text;
+                }
+                throw new Error("Unexpected API response structure");
+            }
+
+            async function generateIdea() {
+                if (!currentGuidelineId) return;
+
+                geminiDetailedResponseContainer.classList.add('hidden');
+                geminiAssessmentContainer.classList.add('hidden');
+
+                geminiResponseContainer.classList.remove('hidden');
+                geminiLoading.style.display = 'flex';
+                geminiContent.style.display = 'none';
+                detalharIdeiaBtn.classList.add('hidden');
+
+                try {
+                    const details = guidelinesDetails[currentGuidelineId];
+                    const tempDiv = document.createElement('div');
+                    tempDiv.innerHTML = details.content;
+                    const guidelineText = tempDiv.textContent || "";
+
+                    const prompt = `
+                        Você é um especialista em Desenho Universal para a Aprendizagem (DUA) e Educomunicação.
+                        Sua tarefa é criar uma nova "Aplicação Prática" para a diretriz educacional: "${details.title}".
+                        A aplicação deve ser criativa, inclusiva, e adequada para uma sala de aula no contexto da educação básica brasileira.
+                        Mantenha a resposta concisa em um único parágrafo HTML (<p>).
+                        Contexto da diretriz: ${guidelineText.trim()}
+                        Gere a nova aplicação prática:
+                    `;
+                    const generatedText = await callGemini(prompt);
+                    geminiContent.innerHTML = generatedText;
+                    detalharIdeiaBtn.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error("Error generating idea:", error);
+                    geminiContent.innerHTML = `<p class="text-red-600">Ocorreu um erro ao gerar a ideia. Por favor, tente novamente.</p>`;
+                } finally {
+                    geminiLoading.style.display = 'none';
+                    geminiContent.style.display = 'block';
+                }
+            }
+
+            async function detalharIdeia() {
+                const initialIdeaText = geminiContent.textContent;
+                if (!currentGuidelineId || !initialIdeaText) return;
+                
+                geminiAssessmentContainer.classList.add('hidden');
+
+                geminiDetailedResponseContainer.classList.remove('hidden');
+                geminiDetailedLoading.style.display = 'flex';
+                geminiDetailedContent.style.display = 'none';
+                criarAvaliacaoBtn.classList.add('hidden');
+
+                try {
+                    const details = guidelinesDetails[currentGuidelineId];
+                    const prompt = `
+                        Você é um planejador pedagógico especialista em DUA e Educomunicação.
+                        Expanda a "Aplicação Prática" a seguir em um plano de aula detalhado.
+                        Formate a resposta em HTML, usando <strong> para títulos e <ul>/<li> para listas.
+                        O plano deve incluir:
+                        1.  **Objetivos de Aprendizagem**
+                        2.  **Recursos Necessários**
+                        3.  **Passo a Passo da Atividade**
+                        4.  **Sugestões de Adaptação Inclusiva**
+
+                        **Diretriz Original:** ${details.title}
+                        **Ideia de Atividade:** ${initialIdeaText.trim()}
+                        Elabore o plano de atividade detalhado:
+                    `;
+                    const generatedText = await callGemini(prompt);
+                    geminiDetailedContent.innerHTML = generatedText;
+                    criarAvaliacaoBtn.classList.remove('hidden');
+
+                } catch (error) {
+                    console.error("Error detailing idea:", error);
+                    geminiDetailedContent.innerHTML = `<p class="text-red-600">Ocorreu um erro ao detalhar a atividade. Tente novamente.</p>`;
+                } finally {
+                    geminiDetailedLoading.style.display = 'none';
+                    geminiDetailedContent.style.display = 'block';
+                }
+            }
+
+            async function criarCriterios() {
+                const detailedPlanText = geminiDetailedContent.innerText;
+                if (!currentGuidelineId || !detailedPlanText) return;
+
+                geminiAssessmentContainer.classList.remove('hidden');
+                geminiAssessmentLoading.style.display = 'flex';
+                geminiAssessmentContent.style.display = 'none';
+
+                try {
+                    const details = guidelinesDetails[currentGuidelineId];
+                    const prompt = `
+                        Você é um especialista em avaliação pedagógica inclusiva.
+                        Crie critérios de avaliação ou uma rubrica simples para o plano de atividade a seguir.
+                        A avaliação deve focar no processo e na participação, não apenas no resultado final, alinhando-se aos princípios do DUA.
+                        Formate a resposta em HTML, usando <strong> para títulos e <ul>/<li> para listas.
+
+                        **Diretriz Original:** ${details.title}
+                        **Plano de Atividade:**
+                        ${detailedPlanText.trim()}
+                        Crie os critérios de avaliação:
+                    `;
+                    const generatedText = await callGemini(prompt);
+                    geminiAssessmentContent.innerHTML = generatedText;
+
+                } catch (error) {
+                    console.error("Error creating assessment:", error);
+                    geminiAssessmentContent.innerHTML = `<p class="text-red-600">Ocorreu um erro ao criar a avaliação. Tente novamente.</p>`;
+                } finally {
+                    geminiAssessmentLoading.style.display = 'none';
+                    geminiAssessmentContent.style.display = 'block';
+                }
+            }
+
+            generateIdeaBtn.addEventListener('click', generateIdea);
+            detalharIdeiaBtn.addEventListener('click', detalharIdeia);
+            criarAvaliacaoBtn.addEventListener('click', criarCriterios);
+        });
+    </script>
+</body>
+</html>
